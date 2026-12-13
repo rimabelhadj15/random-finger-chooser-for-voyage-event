@@ -1,6 +1,8 @@
 
 const gameContainer = document.querySelector(".game-container");
 
+const activeFingers = new Map();
+
 function addFinger(touch) {
 
     const circle = document.createElement("div");
@@ -8,6 +10,8 @@ function addFinger(touch) {
     circle.classList.add("finger-circle");
 
     gameContainer.appendChild(circle);
+
+    activeFingers.set(touch.identifier, circle);
 
 }
 
