@@ -16,7 +16,14 @@ p {
     font-size: 16px;
 }
 
+
 .game-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
     width: 80%;
     min-height: 400px;
     margin: 40px auto;
@@ -24,4 +31,15 @@ p {
     border: 1px solid #292929;
     border-radius: 20px;
     padding: 20px;
+
+    touch-action: none;
 }
+
+.finger-circle {
+    width: 70px;
+    height: 70px;
+    background-color: #252525;
+    border: 2px solid #888888;
+    border-radius: 50%;
+}
+
