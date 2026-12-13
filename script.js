@@ -9,6 +9,14 @@ function addFinger(touch) {
 
     circle.classList.add("finger-circle");
 
+    const rect = gameContainer.getBoundingClientRect();
+
+    const x = touch.clientX - rect.left;
+    const y = touch.clientY - rect.top;
+
+    circle.style.left = `${x}px`;
+    circle.style.top = `${y}px`;
+
     gameContainer.appendChild(circle);
 
     activeFingers.set(touch.identifier, circle);
