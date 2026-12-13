@@ -13,7 +13,6 @@ gameContainer.appendChild(countdownDisplay);
 
 function addFinger(touch) {
 
-    // Don't change the selection once a winner is chosen
     if (hasSelected) {
         activeFingers.set(touch.identifier, null);
         return;
@@ -70,7 +69,7 @@ function removeFinger(touch) {
     if (hasSelected && activeFingers.size === 0) {
         hasSelected = false;
         countdownDisplay.textContent = "";
-    } 
+    }
     else if (!hasSelected) {
         startCountdown();
     }
@@ -82,7 +81,7 @@ function startCountdown() {
 
     clearInterval(countdownTimer);
 
-    if (hasSelected || activeFingers.size === 0) {
+    if (hasSelected || activeFingers.size < 2) {
         countdownDisplay.textContent = "";
         return;
     }
@@ -97,7 +96,7 @@ function startCountdown() {
 
         if (count > 0) {
             countdownDisplay.textContent = count;
-        } 
+        }
         else {
             clearInterval(countdownTimer);
             countdownDisplay.textContent = "";
@@ -111,36 +110,31 @@ function startCountdown() {
 
 function chooseFinger() {
 
-    const fingers = Array.from(activeFingers.entries());
+    const fingers = Array.from(activeFingers.entries())
+        .filter(([id, circle]) => circle !== null);
 
-    if (fingers.length === 0) return;
+    if (fingers.length < 2) return;
 
-    // Choose one finger randomly
     const randomIndex = Math.floor(Math.random() * fingers.length);
 
     const [winnerId, winnerCircle] = fingers[randomIndex];
 
-    if (!winnerCircle) return;
-
     hasSelected = true;
 
-    // Remove all the other circles
     for (const [fingerId, circle] of fingers) {
 
-        if (fingerId !== winnerId && circle) {
+        if (fingerId !== winnerId) {
             circle.remove();
             activeFingers.set(fingerId, null);
         }
 
     }
 
-    // Highlight and enlarge the winner
     winnerCircle.classList.add("selected");
 
 }
 
 
-// A new finger touches the screen
 gameContainer.addEventListener("touchstart", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -154,7 +148,6 @@ gameContainer.addEventListener("touchstart", function(event) {
 });
 
 
-// A finger moves
 gameContainer.addEventListener("touchmove", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -164,7 +157,6 @@ gameContainer.addEventListener("touchmove", function(event) {
 });
 
 
-// A finger leaves
 gameContainer.addEventListener("touchend", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -174,7 +166,6 @@ gameContainer.addEventListener("touchend", function(event) {
 });
 
 
-// A touch is interrupted
 gameContainer.addEventListener("touchcancel", function(event) {
 
     for (const touch of event.changedTouches) {
