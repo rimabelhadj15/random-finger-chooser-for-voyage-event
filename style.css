@@ -3,6 +3,25 @@ body {
     color: #ffffff;
     font-family: Arial, sans-serif;
 }
+
 h1 {
-    color: red;
+    text-align: center;
+    font-size: 32px;
+    margin-top: 50px;
+}
+
+p {
+    text-align: center;
+    color: #888888;
+    font-size: 16px;
+}
+
+.game-container {
+    width: 80%;
+    min-height: 400px;
+    margin: 40px auto;
+    background-color: #121212;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    padding: 20px;
 }
