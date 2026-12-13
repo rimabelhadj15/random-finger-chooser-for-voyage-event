@@ -9,6 +9,13 @@ function addFinger(touch) {
 
     circle.classList.add("finger-circle");
 
+    const hue = Math.floor(Math.random() * 360);
+    const neonColor = `hsl(${hue}, 100%, 60%)`;
+
+    circle.style.backgroundColor = neonColor;
+    circle.style.borderColor = neonColor;
+    circle.style.boxShadow = `0 0 10px ${neonColor}, 0 0 25px ${neonColor}`;
+
     gameContainer.appendChild(circle);
 
     activeFingers.set(touch.identifier, circle);
@@ -45,7 +52,6 @@ function removeFinger(touch) {
 
 }
 
-// A new finger touches the screen
 gameContainer.addEventListener("touchstart", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -54,7 +60,6 @@ gameContainer.addEventListener("touchstart", function(event) {
 
 });
 
-// A finger moves across the screen
 gameContainer.addEventListener("touchmove", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -63,7 +68,6 @@ gameContainer.addEventListener("touchmove", function(event) {
 
 });
 
-// A finger leaves the screen
 gameContainer.addEventListener("touchend", function(event) {
 
     for (const touch of event.changedTouches) {
@@ -72,7 +76,6 @@ gameContainer.addEventListener("touchend", function(event) {
 
 });
 
-// A touch is interrupted by the browser or operating system
 gameContainer.addEventListener("touchcancel", function(event) {
 
     for (const touch of event.changedTouches) {
