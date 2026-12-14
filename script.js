@@ -518,7 +518,7 @@ function playSoundEffect(type) {
 // ARCADE MUSIC
 // ==========================================
 
-// Main melody
+// Original main melody — unchanged
 const melody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 880.00, 698.46,
@@ -527,7 +527,16 @@ const melody = [
 ];
 
 
-// Deeper bassline
+// Second melody layer
+const harmony = [
+    659.25, 783.99, 1046.50, 783.99,
+    698.46, 880.00, 1046.50, 880.00,
+    659.25, 783.99, 1046.50, 1318.51,
+    1046.50, 783.99, 698.46, 659.25
+];
+
+
+// Original deeper bassline
 const bass = [
     65.41, 65.41, 65.41, 65.41,
     73.42, 73.42, 73.42, 73.42,
@@ -559,7 +568,7 @@ function musicTick() {
     const note = melody[musicStep];
     const bassNote = bass[musicStep];
 
-    // Main melody
+    // Original main melody
     playNote(
         note,
         0.20,
@@ -568,7 +577,16 @@ function musicTick() {
         musicGainNode
     );
 
-    // Deep bass
+    // Harmony melody
+    playNote(
+        harmony[musicStep],
+        0.18,
+        0.055,
+        "triangle",
+        musicGainNode
+    );
+
+    // Original deep bass
     playNote(
         bassNote,
         0.23,
@@ -638,7 +656,6 @@ function stopMusic() {
 // AUDIO SETTINGS
 // ==========================================
 
-// Sound effects ON/OFF
 soundToggle.addEventListener("change", function() {
 
     soundEnabled = soundToggle.checked;
@@ -652,7 +669,6 @@ soundToggle.addEventListener("change", function() {
 });
 
 
-// Sound effects volume
 soundVolume.addEventListener("input", function() {
 
     soundLevel = Number(soundVolume.value) / 100;
@@ -660,7 +676,6 @@ soundVolume.addEventListener("input", function() {
 });
 
 
-// Background music ON/OFF
 musicToggle.addEventListener("change", async function() {
 
     musicEnabled = musicToggle.checked;
@@ -678,7 +693,6 @@ musicToggle.addEventListener("change", async function() {
 });
 
 
-// Background music volume
 musicVolume.addEventListener("input", async function() {
 
     musicLevel = Number(musicVolume.value) / 100;
@@ -707,23 +721,76 @@ musicVolume.addEventListener("input", async function() {
 
 
 // ==========================================
-// VIBRATION
+// PHONE VIBRATION SYSTEM
 // ==========================================
 
+// Detect touch-capable devices and Vibration API support.
+const isTouchDevice =
+    ("ontouchstart" in window) ||
+    (navigator.maxTouchPoints > 0);
+
+const supportsVibration =
+    typeof navigator.vibrate === "function";
+
+const canVibrate =
+    isTouchDevice && supportsVibration;
+
+
+// Vibration helper
 function vibrate(pattern) {
 
-    if (!vibrationToggle.checked) return;
+    if (!canVibrate || !vibrationToggle.checked) {
+        return false;
+    }
 
-    if ("vibrate" in navigator) {
+    try {
 
-        navigator.vibrate(pattern);
+        return navigator.vibrate(pattern);
+
+    } catch (error) {
+
+        console.warn("Vibration failed:", error);
+
+        return false;
 
     }
 
 }
 
 
-// Start audio after the first user interaction
+// Stop vibration
+function stopVibration() {
+
+    if (canVibrate) {
+
+        navigator.vibrate(0);
+
+    }
+
+}
+
+
+// Vibration setting
+vibrationToggle.addEventListener("change", function() {
+
+    if (vibrationToggle.checked) {
+
+        // Test vibration when enabled
+        vibrate(60);
+
+    } else {
+
+        stopVibration();
+
+    }
+
+});
+
+
+// ==========================================
+// START AUDIO AFTER USER INTERACTION
+// ==========================================
+
 document.addEventListener("pointerdown", function() {
 
     initializeAudio();
@@ -731,7 +798,6 @@ document.addEventListener("pointerdown", function() {
 }, { once: true });
 
 
-// Also initialize audio on touch devices
 document.addEventListener("touchstart", function() {
 
     initializeAudio();
@@ -739,7 +805,10 @@ document.addEventListener("touchstart", function() {
 }, { once: true });
 
 
-// Button click sounds
+// ==========================================
+// BUTTON CLICK SOUNDS
+// ==========================================
+
 const clickableButtons = document.querySelectorAll(
     "button, .github-button"
 );
