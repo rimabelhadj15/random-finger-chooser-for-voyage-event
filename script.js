@@ -11,14 +11,17 @@ const footerText = document.querySelector("#footerText");
 const author = document.querySelector("#author");
 const githubButton = document.querySelector(".github-button");
 
+// Settings elements
 const settingsButton = document.querySelector("#settingsButton");
 const settingsPanel = document.querySelector("#settingsPanel");
 const settingsClose = document.querySelector("#settingsClose");
 
 const soundToggle = document.querySelector("#soundToggle");
 const soundVolume = document.querySelector("#soundVolume");
+
 const musicToggle = document.querySelector("#musicToggle");
 const musicVolume = document.querySelector("#musicVolume");
+
 const vibrationToggle = document.querySelector("#vibrationToggle");
 
 const settingsTitle = document.querySelector("#settingsTitle");
@@ -168,7 +171,10 @@ function updateLanguage() {
 
     author.innerHTML = `${language.author} <span>♥</span>`;
 
-    githubButton.setAttribute("aria-label", language.githubLabel);
+    githubButton.setAttribute(
+        "aria-label",
+        language.githubLabel
+    );
 
     currentFlag.textContent = currentLanguage.toUpperCase();
 
@@ -186,7 +192,10 @@ function updateLanguage() {
             : language.settings.open
     );
 
-    settingsClose.setAttribute("aria-label", language.settings.close);
+    settingsClose.setAttribute(
+        "aria-label",
+        language.settings.close
+    );
 
     updateThemeButton();
 
@@ -214,7 +223,10 @@ themeButton.addEventListener("click", function() {
 
     currentTheme = themes[nextIndex];
 
-    document.body.classList.remove("purple-theme", "yellow-theme");
+    document.body.classList.remove(
+        "purple-theme",
+        "yellow-theme"
+    );
 
     if (currentTheme === "purple") {
         document.body.classList.add("purple-theme");
@@ -239,7 +251,10 @@ languageButton.addEventListener("click", function(event) {
 
     const isOpen = languageMenu.classList.toggle("show");
 
-    languageButton.setAttribute("aria-expanded", isOpen);
+    languageButton.setAttribute(
+        "aria-expanded",
+        isOpen
+    );
 
 });
 
@@ -302,7 +317,9 @@ settingsButton.addEventListener("click", function(event) {
 });
 
 
-settingsClose.addEventListener("click", closeSettings);
+settingsClose.addEventListener("click", function() {
+    closeSettings();
+});
 
 
 document.addEventListener("click", function(event) {
@@ -319,7 +336,9 @@ document.addEventListener("click", function(event) {
         !event.target.closest("#settingsPanel") &&
         !event.target.closest("#settingsButton")
     ) {
+
         closeSettings();
+
     }
 
 });
@@ -345,6 +364,7 @@ document.addEventListener("keydown", function(event) {
 // ==========================================
 
 let audioContext = null;
+
 let musicGainNode = null;
 let musicTimer = null;
 
@@ -358,6 +378,7 @@ let soundLevel = Number(soundVolume.value) / 100;
 let musicLevel = Number(musicVolume.value) / 100;
 
 
+// Initialize audio after a user interaction
 async function initializeAudio() {
 
     if (!audioContext) {
@@ -378,16 +399,21 @@ async function initializeAudio() {
     }
 
     if (audioContext.state === "suspended") {
+
         await audioContext.resume();
+
     }
 
     if (musicEnabled && !musicStarted) {
+
         startMusic();
+
     }
 
 }
 
 
+// General note generator
 function playNote(
     frequency,
     duration,
@@ -408,7 +434,10 @@ function playNote(
         audioContext.currentTime
     );
 
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime
+    );
 
     gain.gain.exponentialRampToValueAtTime(
         Math.max(0.0002, volume),
@@ -421,9 +450,11 @@ function playNote(
     );
 
     oscillator.connect(gain);
+
     gain.connect(destination || audioContext.destination);
 
     oscillator.start();
+
     oscillator.stop(audioContext.currentTime + duration + 0.03);
 
 }
@@ -436,6 +467,7 @@ function playNote(
 function playSoundEffect(type) {
 
     if (!soundEnabled || soundLevel <= 0 || !audioContext) return;
+
     if (audioContext.state !== "running") return;
 
     const volume = soundLevel * 0.18;
@@ -443,16 +475,25 @@ function playSoundEffect(type) {
     switch (type) {
 
         case "click":
+
             playNote(650, 0.07, volume * 0.45, "square");
+
             break;
+
 
         case "finger":
+
             playNote(440, 0.10, volume * 0.65, "sine");
+
             break;
 
+
         case "countdown":
+
             playNote(660, 0.16, volume, "square");
+
             break;
+
 
         case "winner":
 
@@ -477,7 +518,7 @@ function playSoundEffect(type) {
 // ARCADE MUSIC
 // ==========================================
 
-// Original melody — preserved
+// Original main melody — unchanged
 const melody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 880.00, 698.46,
@@ -486,16 +527,16 @@ const melody = [
 ];
 
 
-// New complementary melody
+// Second melody layer
 const harmony = [
-    392.00, 493.88, 587.33, 493.88,
-    440.00, 523.25, 659.25, 523.25,
-    392.00, 493.88, 587.33, 783.99,
-    587.33, 493.88, 440.00, 392.00
+    659.25, 783.99, 1046.50, 783.99,
+    698.46, 880.00, 1046.50, 880.00,
+    659.25, 783.99, 1046.50, 1318.51,
+    1046.50, 783.99, 698.46, 659.25
 ];
 
 
-// Original bassline
+// Original deeper bassline
 const bass = [
     65.41, 65.41, 65.41, 65.41,
     73.42, 73.42, 73.42, 73.42,
@@ -504,12 +545,22 @@ const bass = [
 ];
 
 
-// Added rhythmic bass pattern
+// Additional bass rhythm
 const bassRhythm = [
     1, 0, 0.7, 0,
     1, 0, 0.7, 0,
     1, 0, 0.7, 0,
     1, 0, 0.7, 0
+];
+
+
+// Soft chord layer to make the background music sound fuller.
+// Each chord is played for four melody steps.
+const chordProgression = [
+    [261.63, 329.63, 392.00],   // C major
+    [349.23, 440.00, 523.25],   // F major
+    [261.63, 329.63, 392.00],   // C major
+    [392.00, 493.88, 587.33]    // G major
 ];
 
 
@@ -520,51 +571,70 @@ function musicTick() {
         audioContext.state !== "running" ||
         !musicEnabled ||
         musicLevel <= 0
-    ) return;
+    ) {
+        return;
+    }
 
     const note = melody[musicStep];
     const bassNote = bass[musicStep];
 
     // Original main melody
-    playNote(note, 0.20, 0.17, "square", musicGainNode);
+    playNote(
+        note,
+        0.20,
+        0.17,
+        "square",
+        musicGainNode
+    );
 
-    // Added harmony
+    // Harmony melody
     playNote(
         harmony[musicStep],
-        0.22,
-        0.11,
+        0.18,
+        0.055,
         "triangle",
         musicGainNode
     );
 
-    // Original bass
-    playNote(bassNote, 0.23, 0.34, "triangle", musicGainNode);
+    // Original deep bass
+    playNote(
+        bassNote,
+        0.23,
+        0.34,
+        "triangle",
+        musicGainNode
+    );
 
-    // Added low bass pulse
+    // Extra low bass pulse on selected beats
     const pulse = bassRhythm[musicStep];
 
     if (pulse > 0) {
 
         playNote(
             bassNote / 2,
-            0.19,
-            0.34 * pulse,
+            0.16,
+            0.28 * pulse,
             "sine",
             musicGainNode
         );
 
     }
 
-    // Extra rhythmic beat every other note
-    if (musicStep % 2 === 0) {
+    // Add a soft chord underneath every fourth step.
+    // Three quiet notes play together to create a fuller arcade sound.
+    if (musicStep % 4 === 0) {
 
-        playNote(
-            130.81,
-            0.10,
-            0.13,
-            "sawtooth",
-            musicGainNode
-        );
+        const chord = chordProgression[Math.floor(musicStep / 4)];
+
+        chord.forEach(function(frequency) {
+            playNote(
+                frequency,
+                0.48,
+                0.035,
+                "triangle",
+                musicGainNode
+            );
+        });
 
     }
 
@@ -579,9 +649,12 @@ function startMusic() {
         !audioContext ||
         !musicEnabled ||
         musicStarted ||
-        musicLevel <= 0 ||
-        audioContext.state !== "running"
-    ) return;
+        musicLevel <= 0
+    ) {
+        return;
+    }
+
+    if (audioContext.state !== "running") return;
 
     musicStarted = true;
 
@@ -616,7 +689,9 @@ soundToggle.addEventListener("change", function() {
     soundEnabled = soundToggle.checked;
 
     if (soundEnabled) {
+
         playSoundEffect("click");
+
     }
 
 });
@@ -634,9 +709,13 @@ musicToggle.addEventListener("change", async function() {
     musicEnabled = musicToggle.checked;
 
     if (musicEnabled) {
+
         await initializeAudio();
+
     } else {
+
         stopMusic();
+
     }
 
 });
@@ -670,46 +749,67 @@ musicVolume.addEventListener("input", async function() {
 
 
 // ==========================================
-// PHONE VIBRATION
+// PHONE VIBRATION SYSTEM
 // ==========================================
 
-// Only phones with touch input and native browser vibration support
-const isPhone = navigator.maxTouchPoints > 0 &&
-    ("ontouchstart" in window);
+// Detect touch-capable devices and Vibration API support.
+// The Vibration API is generally supported by Android browsers,
+// but is not available in iPhone Safari.
+const isTouchDevice =
+    ("ontouchstart" in window) ||
+    (navigator.maxTouchPoints > 0);
 
 const canVibrate =
-    isPhone &&
+    isTouchDevice &&
     typeof navigator.vibrate === "function";
 
 
+// Vibration helper
 function vibrate(pattern) {
 
-    if (!canVibrate || !vibrationToggle.checked) return;
+    if (!canVibrate || !vibrationToggle.checked) {
+        return false;
+    }
 
     try {
-        navigator.vibrate(pattern);
+
+        // Call directly from the touch interaction.
+        return navigator.vibrate(pattern);
+
     } catch (error) {
-        console.warn("Vibration unavailable:", error);
+
+        console.warn("Vibration failed:", error);
+
+        return false;
+
     }
 
 }
 
 
+// Stop vibration
 function stopVibration() {
 
     if (canVibrate) {
-        navigator.vibrate(0);
+
+        try {
+            navigator.vibrate(0);
+        } catch (error) {
+            console.warn("Could not stop vibration:", error);
+        }
+
     }
 
 }
 
 
-// Toggle vibration
+// Vibration setting
 vibrationToggle.addEventListener("change", function() {
 
     if (vibrationToggle.checked) {
 
-        vibrate(100);
+        // Test vibration when enabled
+        vibrate(60);
 
     } else {
 
@@ -721,15 +821,20 @@ vibrationToggle.addEventListener("change", function() {
 
 
 // ==========================================
-// AUDIO START
+// START AUDIO AFTER USER INTERACTION
 // ==========================================
 
 document.addEventListener("pointerdown", function() {
+
     initializeAudio();
+
 }, { once: true });
 
+
 document.addEventListener("touchstart", function() {
+
     initializeAudio();
+
 }, { once: true });
 
 
@@ -737,10 +842,16 @@ document.addEventListener("touchstart", function() {
 // BUTTON CLICK SOUNDS
 // ==========================================
 
-document.querySelectorAll("button, .github-button").forEach(function(button) {
+const clickableButtons = document.querySelectorAll(
+    "button, .github-button"
+);
+
+clickableButtons.forEach(function(button) {
 
     button.addEventListener("click", function() {
+
         playSoundEffect("click");
+
     });
 
 });
@@ -750,6 +861,8 @@ document.querySelectorAll("button, .github-button").forEach(function(button) {
 // FINGER SELECTION GAME
 // ==========================================
 
+
+// Create countdown display
 const countdownDisplay = document.createElement("div");
 
 countdownDisplay.classList.add("countdown");
@@ -757,6 +870,7 @@ countdownDisplay.classList.add("countdown");
 gameContainer.appendChild(countdownDisplay);
 
 
+// Add a finger
 function addFinger(touch) {
 
     if (hasSelected) {
@@ -772,6 +886,7 @@ function addFinger(touch) {
     circle.classList.add("finger-circle");
 
     const hue = Math.floor(Math.random() * 360);
+
     const neonColor = `hsl(${hue}, 100%, 60%)`;
 
     circle.style.backgroundColor = neonColor;
@@ -789,12 +904,12 @@ function addFinger(touch) {
 
     playSoundEffect("finger");
 
-    // Vibration is called directly during the phone touch event
-    vibrate(45);
+    vibrate(35);
 
 }
 
 
+// Move a finger
 function moveFinger(touch) {
 
     const circle = activeFingers.get(touch.identifier);
@@ -812,6 +927,7 @@ function moveFinger(touch) {
 }
 
 
+// Remove a finger
 function removeFinger(touch) {
 
     const circle = activeFingers.get(touch.identifier);
@@ -825,6 +941,7 @@ function removeFinger(touch) {
     if (hasSelected && activeFingers.size === 0) {
 
         hasSelected = false;
+
         countdownDisplay.textContent = "";
 
     }
@@ -838,10 +955,7 @@ function removeFinger(touch) {
 }
 
 
-// ==========================================
-// COUNTDOWN
-// ==========================================
-
+// Start countdown
 function startCountdown() {
 
     clearInterval(countdownTimer);
@@ -870,7 +984,9 @@ function startCountdown() {
 
             playSoundEffect("countdown");
 
-        } else {
+        }
+
+        else {
 
             clearInterval(countdownTimer);
 
@@ -885,10 +1001,7 @@ function startCountdown() {
 }
 
 
-// ==========================================
-// RANDOM WINNER
-// ==========================================
-
+// Choose a random finger
 function chooseFinger() {
 
     const fingers = Array.from(activeFingers.entries())
@@ -918,8 +1031,7 @@ function chooseFinger() {
 
     playSoundEffect("winner");
 
-    // Winner vibration
-    vibrate([120, 70, 120, 70, 250]);
+    vibrate([100, 60, 100, 60, 180]);
 
 }
 
