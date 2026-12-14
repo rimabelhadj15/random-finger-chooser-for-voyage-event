@@ -1,10 +1,27 @@
 
 const gameContainer = document.querySelector(".game-container");
+const themeButton = document.querySelector("#themeButton");
 
 const activeFingers = new Map();
 
 let countdownTimer = null;
 let hasSelected = false;
+
+
+// Theme switcher
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("purple-theme");
+
+    if (document.body.classList.contains("purple-theme")) {
+        themeButton.textContent = "NATURE MODE";
+    }
+    else {
+        themeButton.textContent = "PURPLE MODE";
+    }
+
+});
+
 
 const countdownDisplay = document.createElement("div");
 countdownDisplay.classList.add("countdown");

@@ -5,6 +5,42 @@
     box-sizing: border-box;
 }
 
+:root {
+    /* Nature theme */
+    --background: #06121c;
+    --background-glow: #102c3b;
+    --grid: rgba(0, 220, 200, 0.08);
+    --game-background: rgba(3, 15, 27, 0.85);
+
+    --main-glow: #00d9c0;
+    --title-shadow: #00a6a6;
+
+    --author-color: #65e6b8;
+    --subtitle-color: #65cfff;
+    --footer-color: #ffd166;
+
+    --button-background: #103b49;
+    --button-color: #65e6b8;
+}
+
+/* Purple theme */
+body.purple-theme {
+    --background: #080b1a;
+    --background-glow: #172044;
+    --grid: rgba(35, 50, 100, 0.12);
+    --game-background: rgba(5, 9, 25, 0.85);
+
+    --main-glow: #7040ff;
+    --title-shadow: #8b35ff;
+
+    --author-color: #55dfff;
+    --subtitle-color: #00f5ff;
+    --footer-color: #ff43d1;
+
+    --button-background: #25164b;
+    --button-color: #d5baff;
+}
+
 html, body {
     width: 100%;
     height: 100%;
@@ -17,11 +53,16 @@ body {
     height: 100dvh;
     min-height: 0;
 
-    background-color: #06121c;
+    background-color: var(--background);
+
     background-image:
-        linear-gradient(rgba(0, 220, 200, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 220, 200, 0.08) 1px, transparent 1px),
-        radial-gradient(ellipse at center, #102c3b 0%, #06121c 75%);
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+        radial-gradient(
+            ellipse at center,
+            var(--background-glow) 0%,
+            var(--background) 75%
+        );
 
     background-size: 25px 25px, 25px 25px, 100% 100%;
 
@@ -31,6 +72,39 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.theme-button {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 20;
+
+    padding: 10px 12px;
+
+    background: var(--button-background);
+    color: var(--button-color);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 4px;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        box-shadow 0.3s;
+}
+
+.theme-button:hover {
+    box-shadow:
+        0 0 15px var(--main-glow),
+        0 0 25px var(--main-glow);
 }
 
 header {
@@ -46,9 +120,9 @@ h1 {
     color: #ffffff;
 
     text-shadow:
-        3px 3px 0 #00a6a6,
-        0 0 15px #00d9d0,
-        0 0 30px #00a6a6;
+        3px 3px 0 var(--title-shadow),
+        0 0 15px var(--main-glow),
+        0 0 30px var(--title-shadow);
 
     margin-bottom: 10px;
 }
@@ -59,8 +133,8 @@ h1 {
     font-weight: bold;
     letter-spacing: 3px;
 
-    color: #65e6b8;
-    text-shadow: 0 0 8px rgba(101, 230, 184, 0.6);
+    color: var(--author-color);
+    text-shadow: 0 0 8px var(--author-color);
 
     text-align: right;
     margin-top: 0;
@@ -69,16 +143,18 @@ h1 {
 }
 
 .author span {
-    color: #65e6b8;
-    text-shadow: 0 0 8px #65e6b8;
+    color: var(--author-color);
+    text-shadow: 0 0 8px var(--author-color);
     font-size: 13px;
 }
 
 .subtitle {
     font-size: clamp(7px, 1.5vw, 9px);
     line-height: 2;
-    color: #65cfff;
-    text-shadow: 0 0 10px rgba(101, 207, 255, 0.7);
+
+    color: var(--subtitle-color);
+    text-shadow: 0 0 10px var(--subtitle-color);
+
     letter-spacing: 1px;
 }
 
@@ -92,15 +168,15 @@ h1 {
 
     margin: 3vh auto;
 
-    background-color: rgba(3, 15, 27, 0.85);
+    background-color: var(--game-background);
 
-    border: 2px solid #00d9c0;
+    border: 2px solid var(--main-glow);
     border-radius: 4px;
 
     box-shadow:
-        0 0 10px #00d9c0,
-        0 0 25px rgba(0, 217, 192, 0.25),
-        inset 0 0 25px rgba(0, 217, 192, 0.10);
+        0 0 10px var(--main-glow),
+        0 0 25px color-mix(in srgb, var(--main-glow) 25%, transparent),
+        inset 0 0 25px color-mix(in srgb, var(--main-glow) 10%, transparent);
 
     touch-action: none;
 }
@@ -146,8 +222,8 @@ h1 {
     color: #ffffff;
 
     text-shadow:
-        0 0 10px #65e6b8,
-        0 0 25px #00d9c0;
+        0 0 10px var(--author-color),
+        0 0 25px var(--main-glow);
 
     pointer-events: none;
     z-index: 10;
@@ -162,7 +238,18 @@ footer {
 
 footer p {
     font-size: clamp(7px, 1.5vw, 9px);
-    color: #ffd166;
-    text-shadow: 0 0 10px rgba(255, 209, 102, 0.7);
+
+    color: var(--footer-color);
+    text-shadow: 0 0 10px var(--footer-color);
+
     line-height: 2;
+}
+
+@media (max-width: 480px) {
+    .theme-button {
+        top: 10px;
+        right: 10px;
+        font-size: 6px;
+        padding: 8px;
+    }
 }
