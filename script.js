@@ -404,7 +404,9 @@ async function initializeAudio() {
 
     }
 
-    if (musicEnabled && !musicStarted) {
+    // Start music as soon as the first interaction unlocks audio.
+    // This does not depend on the number of fingers in the game.
+    if (musicEnabled && !musicStarted && musicLevel > 0) {
 
         startMusic();
 
@@ -518,7 +520,7 @@ function playSoundEffect(type) {
 // ARCADE MUSIC
 // ==========================================
 
-// Original main melody — unchanged
+// Main melody — original
 const melody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 880.00, 698.46,
@@ -527,7 +529,7 @@ const melody = [
 ];
 
 
-// Second melody layer
+// Extra harmony layer — original
 const harmony = [
     659.25, 783.99, 1046.50, 783.99,
     698.46, 880.00, 1046.50, 880.00,
@@ -536,7 +538,7 @@ const harmony = [
 ];
 
 
-// Original deeper bassline
+// Deeper bassline — original
 const bass = [
     65.41, 65.41, 65.41, 65.41,
     73.42, 73.42, 73.42, 73.42,
@@ -545,7 +547,7 @@ const bass = [
 ];
 
 
-// Additional bass rhythm
+// Additional bass rhythm — original
 const bassRhythm = [
     1, 0, 0.7, 0,
     1, 0, 0.7, 0,
@@ -554,13 +556,24 @@ const bassRhythm = [
 ];
 
 
-// Soft chord layer to make the background music sound fuller.
-// Each chord is played for four melody steps.
-const chordProgression = [
-    [261.63, 329.63, 392.00],   // C major
-    [349.23, 440.00, 523.25],   // F major
-    [261.63, 329.63, 392.00],   // C major
-    [392.00, 493.88, 587.33]    // G major
+// NEW: Independent counter-melody.
+// This is a separate musical phrase, not just the original
+// melody shifted to another pitch.
+const counterMelody = [
+    1046.50, null, 987.77, 880.00,
+    null, 783.99, 880.00, null,
+    1046.50, 1174.66, null, 1046.50,
+    880.00, null, 783.99, 880.00
+];
+
+
+// NEW: Separate rhythmic bass accents.
+// These add a more noticeable beat underneath the melody.
+const extraBassRhythm = [
+    1, 0, 0, 0.65,
+    0, 0.8, 0, 0.65,
+    1, 0, 0, 0.65,
+    0, 0.8, 0, 0.65
 ];
 
 
@@ -587,14 +600,29 @@ function musicTick() {
         musicGainNode
     );
 
-    // Harmony melody
+    // Original higher harmony layer
     playNote(
         harmony[musicStep],
-        0.18,
+        0.20,
         0.055,
         "triangle",
         musicGainNode
     );
+
+    // NEW independent counter-melody
+    const extraNote = counterMelody[musicStep];
+
+    if (extraNote !== null) {
+
+        playNote(
+            extraNote,
+            0.22,
+            0.105,
+            "sawtooth",
+            musicGainNode
+        );
+
+    }
 
     // Original deep bass
     playNote(
@@ -605,7 +633,7 @@ function musicTick() {
         musicGainNode
     );
 
-    // Extra low bass pulse on selected beats
+    // Original extra low bass pulse
     const pulse = bassRhythm[musicStep];
 
     if (pulse > 0) {
@@ -620,21 +648,18 @@ function musicTick() {
 
     }
 
-    // Add a soft chord underneath every fourth step.
-    // Three quiet notes play together to create a fuller arcade sound.
-    if (musicStep % 4 === 0) {
+    // NEW rhythmic bass accents
+    const extraPulse = extraBassRhythm[musicStep];
 
-        const chord = chordProgression[Math.floor(musicStep / 4)];
+    if (extraPulse > 0) {
 
-        chord.forEach(function(frequency) {
-            playNote(
-                frequency,
-                0.48,
-                0.035,
-                "triangle",
-                musicGainNode
-            );
-        });
+        playNote(
+            bassNote / 2,
+            0.11,
+            0.38 * extraPulse,
+            "sine",
+            musicGainNode
+        );
 
     }
 
@@ -684,6 +709,7 @@ function stopMusic() {
 // AUDIO SETTINGS
 // ==========================================
 
+// Sound effects ON/OFF
 soundToggle.addEventListener("change", function() {
 
     soundEnabled = soundToggle.checked;
@@ -697,6 +723,7 @@ soundToggle.addEventListener("change", function() {
 });
 
 
+// Sound effects volume
 soundVolume.addEventListener("input", function() {
 
     soundLevel = Number(soundVolume.value) / 100;
@@ -704,6 +731,7 @@ soundVolume.addEventListener("input", function() {
 });
 
 
+// Background music ON/OFF
 musicToggle.addEventListener("change", async function() {
 
     musicEnabled = musicToggle.checked;
@@ -721,6 +749,7 @@ musicToggle.addEventListener("change", async function() {
 });
 
 
+// Background music volume
 musicVolume.addEventListener("input", async function() {
 
     musicLevel = Number(musicVolume.value) / 100;
@@ -749,93 +778,76 @@ musicVolume.addEventListener("input", async function() {
 
 
 // ==========================================
-// PHONE VIBRATION SYSTEM
+// PHONE VIBRATION
 // ==========================================
 
-// Detect touch-capable devices and Vibration API support.
-// The Vibration API is generally supported by Android browsers,
-// but is not available in iPhone Safari.
-const isTouchDevice =
-    ("ontouchstart" in window) ||
-    (navigator.maxTouchPoints > 0);
+// The Vibration API is supported by some Android phone browsers.
+// Requiring touch input keeps this feature phone-only.
+const isPhoneLikeDevice =
+    navigator.maxTouchPoints > 0 &&
+    window.matchMedia("(pointer: coarse)").matches;
 
-const canVibrate =
-    isTouchDevice &&
+const supportsPhoneVibration =
+    isPhoneLikeDevice &&
     typeof navigator.vibrate === "function";
 
 
-// Vibration helper
 function vibrate(pattern) {
 
-    if (!canVibrate || !vibrationToggle.checked) {
+    if (!vibrationToggle.checked) return false;
+
+    if (!supportsPhoneVibration) {
         return false;
     }
 
     try {
-
-        // Call directly from the touch interaction.
         return navigator.vibrate(pattern);
-
     } catch (error) {
-
-        console.warn("Vibration failed:", error);
-
+        console.warn("Phone vibration failed:", error);
         return false;
-
     }
 
 }
 
 
-// Stop vibration
-function stopVibration() {
-
-    if (canVibrate) {
-
-        try {
-            navigator.vibrate(0);
-        } catch (error) {
-            console.warn("Could not stop vibration:", error);
-        }
-
-    }
-
-}
-
-
-// Vibration setting
+// Stop any vibration when the setting is switched off.
+// A short test pulse is played when it is switched on.
 vibrationToggle.addEventListener("change", function() {
 
-    if (vibrationToggle.checked) {
+    if (!vibrationToggle.checked) {
 
-        // Test vibration when enabled
-        vibrate(60);
+        if (supportsPhoneVibration) {
+            navigator.vibrate(0);
+        }
 
-    } else {
-
-        stopVibration();
-
+        return;
     }
+
+    vibrate(60);
 
 });
 
 
 // ==========================================
-// START AUDIO AFTER USER INTERACTION
+// START AUDIO ON FIRST USER INTERACTION
 // ==========================================
 
+// Capture pointerdown before the game handles the interaction.
+// This starts the music on the first tap/click anywhere,
+// rather than waiting for two fingers.
 document.addEventListener("pointerdown", function() {
 
     initializeAudio();
 
-}, { once: true });
+}, { capture: true });
 
 
+// Also support browsers that fire touch events without pointer events.
 document.addEventListener("touchstart", function() {
 
     initializeAudio();
 
-}, { once: true });
+}, { capture: true, passive: true });
 
 
 // ==========================================
@@ -1043,8 +1055,6 @@ function chooseFinger() {
 gameContainer.addEventListener("touchstart", function(event) {
 
     event.preventDefault();
-
-    initializeAudio();
 
     for (const touch of event.changedTouches) {
         addFinger(touch);
