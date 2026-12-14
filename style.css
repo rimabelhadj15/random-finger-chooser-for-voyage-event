@@ -13,13 +13,15 @@ html, body {
 }
 
 body {
-    min-height: 100vh;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
 
-    background-color: #080b1a;
+    background-color: #06121c;
     background-image:
-        linear-gradient(rgba(35, 50, 100, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(35, 50, 100, 0.12) 1px, transparent 1px),
-        radial-gradient(ellipse at center, #172044 0%, #080b1a 75%);
+        linear-gradient(rgba(0, 220, 200, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 220, 200, 0.08) 1px, transparent 1px),
+        radial-gradient(ellipse at center, #102c3b 0%, #06121c 75%);
 
     background-size: 25px 25px, 25px 25px, 100% 100%;
 
@@ -44,15 +46,19 @@ h1 {
     color: #ffffff;
 
     text-shadow:
-        4px 4px 0 #8b35ff,
-        0 0 15px #8b35ff,
-        0 0 30px #8b35ff;
+        3px 3px 0 #00a6a6,
+        0 0 15px #00d9d0,
+        0 0 30px #00a6a6;
 
     margin-bottom: 10px;
 }
 
 .author {
-    font-size: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
     color: #55dfff;
     text-shadow: 0 0 8px #55dfff;
 
@@ -65,13 +71,15 @@ h1 {
 .author span {
     color: #55dfff;
     text-shadow: 0 0 8px #55dfff;
+    font-size: 13px;
 }
 
 .subtitle {
     font-size: clamp(7px, 1.5vw, 9px);
     line-height: 2;
-    color: #00f5ff;
-    text-shadow: 0 0 10px #00f5ff;
+    color: #00e6c3;
+    text-shadow: 0 0 10px #00e6c3;
+    letter-spacing: 1px;
 }
 
 .game-container {
@@ -84,15 +92,15 @@ h1 {
 
     margin: 3vh auto;
 
-    background-color: rgba(5, 9, 25, 0.85);
+    background-color: rgba(3, 15, 27, 0.85);
 
-    border: 2px solid #7040ff;
+    border: 2px solid #00c9c0;
     border-radius: 4px;
 
     box-shadow:
-        0 0 10px #7040ff,
-        0 0 25px rgba(112, 64, 255, 0.35),
-        inset 0 0 25px rgba(112, 64, 255, 0.12);
+        0 0 10px #00c9c0,
+        0 0 25px rgba(0, 201, 192, 0.25),
+        inset 0 0 25px rgba(0, 201, 192, 0.10);
 
     touch-action: none;
 }
@@ -138,8 +146,8 @@ h1 {
     color: #ffffff;
 
     text-shadow:
-        0 0 10px #00f5ff,
-        0 0 25px #00f5ff;
+        0 0 10px #00e6c3,
+        0 0 25px #00e6c3;
 
     pointer-events: none;
     z-index: 10;
@@ -148,12 +156,13 @@ h1 {
 footer {
     flex-shrink: 0;
     margin: 0 0 2vh;
+    padding: 0 8px;
     text-align: center;
 }
 
 footer p {
     font-size: clamp(7px, 1.5vw, 9px);
-    color: #ff43d1;
-    text-shadow: 0 0 10px #ff43d1;
+    color: #55dfff;
+    text-shadow: 0 0 10px #55dfff;
     line-height: 2;
 }
