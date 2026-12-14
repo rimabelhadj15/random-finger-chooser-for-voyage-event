@@ -5,30 +5,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Random Finger Chooser</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <button class="theme-button" id="themeButton">
-        PURPLE MODE
-    </button>
+    <nav class="top-bar">
+
+        <div class="left-controls">
+
+            <a
+                class="github-button"
+                href="https://github.com/rimabelhadj15"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit my GitHub profile"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        fill="currentColor"
+                        d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.83 2.18 3.23 1.56.1-.72.4-1.22.7-1.5-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.3-2.6 5.24-5.08 5.51.4.35.75 1.02.75 2.06V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"
+                    />
+                </svg>
+            </a>
+
+            <div class="language-selector">
+
+                <button
+                    class="language-button"
+                    id="languageButton"
+                    aria-label="Choose language"
+                    aria-expanded="false"
+                >
+                    <span id="currentFlag">EN</span>
+                    <span class="dropdown-arrow">▾</span>
+                </button>
+
+                <div class="language-menu" id="languageMenu">
+
+                    <button class="language-option" data-language="en">EN</button>
+                    <button class="language-option" data-language="fr">FR</button>
+                    <button class="language-option" data-language="ar">AR</button>
+                    <button class="language-option" data-language="de">DE</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="theme-button" id="themeButton">
+            NATURE MODE
+        </button>
+
+    </nav>
 
     <header>
+
         <h1>FINGER<br>CHOOSER</h1>
 
-        <p class="author">BY RIMA BELHADJ <span>♥</span></p>
+        <p class="author" id="author">
+            BY RIMA BELHADJ <span>♥</span>
+        </p>
 
-        <p class="subtitle">INSERT FINGERS TO PLAY</p>
+        <p class="subtitle" id="subtitle">
+            INSERT FINGERS TO PLAY
+        </p>
+
     </header>
 
     <main class="game-container"></main>
 
     <footer>
-        <p>★ ONE WILL BE CHOSEN ★</p>
+        <p id="footerText">★ ONE WILL BE CHOSEN ★</p>
     </footer>
 
     <script src="script.js"></script>

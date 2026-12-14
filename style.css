@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Cairo:wght@500;600;700;800;900&display=swap');
 
 * {
     box-sizing: border-box;
@@ -21,13 +21,14 @@
 
     --button-background: #103b49;
     --button-color: #65e6b8;
+    --menu-background: #0b2633;
 }
 
 /* Purple theme */
 body.purple-theme {
     --background: #080b1a;
     --background-glow: #172044;
-    --grid: rgba(35, 50, 100, 0.12);
+    --grid: rgba(100, 70, 180, 0.12);
     --game-background: rgba(5, 9, 25, 0.85);
 
     --main-glow: #7040ff;
@@ -39,9 +40,30 @@ body.purple-theme {
 
     --button-background: #25164b;
     --button-color: #d5baff;
+    --menu-background: #17102e;
 }
 
-html, body {
+/* Yellow theme */
+body.yellow-theme {
+    --background: #171208;
+    --background-glow: #3a2c13;
+    --grid: rgba(255, 195, 70, 0.10);
+    --game-background: rgba(24, 17, 7, 0.9);
+
+    --main-glow: #ffbd35;
+    --title-shadow: #e58a16;
+
+    --author-color: #ffe08a;
+    --subtitle-color: #ffc857;
+    --footer-color: #fff0b3;
+
+    --button-background: #493315;
+    --button-color: #ffe08a;
+    --menu-background: #30220e;
+}
+
+html,
+body {
     width: 100%;
     height: 100%;
     margin: 0;
@@ -64,7 +86,10 @@ body {
             var(--background) 75%
         );
 
-    background-size: 25px 25px, 25px 25px, 100% 100%;
+    background-size:
+        25px 25px,
+        25px 25px,
+        100% 100%;
 
     color: #ffffff;
     font-family: 'Press Start 2P', monospace;
@@ -72,14 +97,215 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    transition: background-color 0.3s ease;
 }
 
-.theme-button {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: 20;
+/* Arabic typography */
+body.arabic-language {
+    font-family: 'Cairo', sans-serif;
+}
 
+.arabic-language header {
+    width: 100%;
+    padding: 0 12px;
+}
+
+.arabic-language h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(36px, 8vw, 64px);
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: 0;
+    direction: rtl;
+
+    text-shadow:
+        2px 3px 0 var(--title-shadow),
+        0 0 15px var(--main-glow),
+        0 0 30px var(--title-shadow);
+}
+
+.arabic-language .author {
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0;
+    direction: rtl;
+    text-align: center;
+    margin-right: 0;
+    line-height: 1.8;
+}
+
+.arabic-language .author span {
+    font-size: 18px;
+}
+
+.arabic-language .subtitle {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(15px, 3vw, 21px);
+    font-weight: 800;
+    letter-spacing: 0;
+    direction: rtl;
+    line-height: 1.8;
+}
+
+.arabic-language footer p {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(14px, 2.8vw, 19px);
+    font-weight: 800;
+    letter-spacing: 0;
+    direction: rtl;
+    line-height: 1.8;
+}
+
+.arabic-language .theme-button {
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.arabic-language .language-button,
+.arabic-language .language-option {
+    font-family: 'Press Start 2P', monospace;
+}
+
+/* Top navigation */
+.top-bar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 30;
+}
+
+.left-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* GitHub button */
+.github-button {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--button-color);
+    background: var(--button-background);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 5px;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        color 0.3s ease;
+}
+
+.github-button svg {
+    width: 23px;
+    height: 23px;
+}
+
+.github-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px var(--main-glow);
+}
+
+/* Language selector */
+.language-selector {
+    position: relative;
+}
+
+.language-button {
+    min-width: 58px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    background: var(--button-background);
+    color: var(--button-color);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 5px;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    cursor: pointer;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        box-shadow 0.3s;
+}
+
+.dropdown-arrow {
+    font-size: 12px;
+}
+
+.language-menu {
+    display: none;
+
+    position: absolute;
+    top: 45px;
+    left: 0;
+
+    min-width: 95px;
+    padding: 5px;
+
+    background: var(--menu-background);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 5px;
+
+    box-shadow: 0 0 12px var(--main-glow);
+}
+
+.language-menu.show {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.language-option {
+    width: 100%;
+    padding: 10px 8px;
+
+    background: transparent;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 3px;
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.language-option:hover {
+    background: var(--button-background);
+    color: var(--button-color);
+}
+
+/* Theme button */
+.theme-button {
     padding: 10px 12px;
 
     background: var(--button-background);
@@ -107,10 +333,11 @@ body {
         0 0 25px var(--main-glow);
 }
 
+/* Header */
 header {
     flex-shrink: 0;
     text-align: center;
-    margin-top: 3vh;
+    margin-top: 70px;
 }
 
 h1 {
@@ -158,6 +385,7 @@ h1 {
     letter-spacing: 1px;
 }
 
+/* Game area */
 .game-container {
     position: relative;
 
@@ -181,6 +409,7 @@ h1 {
     touch-action: none;
 }
 
+/* Finger circles */
 .finger-circle {
     position: absolute;
 
@@ -208,6 +437,7 @@ h1 {
         0 0 70px currentColor;
 }
 
+/* Countdown */
 .countdown {
     position: absolute;
 
@@ -229,6 +459,7 @@ h1 {
     z-index: 10;
 }
 
+/* Footer */
 footer {
     flex-shrink: 0;
     margin: 0 0 2vh;
@@ -245,11 +476,57 @@ footer p {
     line-height: 2;
 }
 
+/* Phone screens */
 @media (max-width: 480px) {
-    .theme-button {
+
+    .top-bar {
         top: 10px;
+        left: 10px;
         right: 10px;
+    }
+
+    .left-controls {
+        gap: 7px;
+    }
+
+    .github-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .github-button svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .language-button {
+        min-width: 50px;
+        height: 34px;
+        font-size: 8px;
+    }
+
+    .theme-button {
         font-size: 6px;
         padding: 8px;
+    }
+
+    header {
+        margin-top: 65px;
+    }
+
+    .game-container {
+        width: 90%;
+    }
+
+    .arabic-language h1 {
+        font-size: clamp(34px, 10vw, 48px);
+    }
+
+    .arabic-language .subtitle {
+        font-size: 15px;
+    }
+
+    .arabic-language footer p {
+        font-size: 13px;
     }
 }
