@@ -59,8 +59,8 @@ h1 {
     font-weight: bold;
     letter-spacing: 3px;
 
-    color: #55dfff;
-    text-shadow: 0 0 8px #55dfff;
+    color: #65e6b8;
+    text-shadow: 0 0 8px rgba(101, 230, 184, 0.6);
 
     text-align: right;
     margin-top: 0;
@@ -69,16 +69,16 @@ h1 {
 }
 
 .author span {
-    color: #55dfff;
-    text-shadow: 0 0 8px #55dfff;
+    color: #65e6b8;
+    text-shadow: 0 0 8px #65e6b8;
     font-size: 13px;
 }
 
 .subtitle {
     font-size: clamp(7px, 1.5vw, 9px);
     line-height: 2;
-    color: #00e6c3;
-    text-shadow: 0 0 10px #00e6c3;
+    color: #65cfff;
+    text-shadow: 0 0 10px rgba(101, 207, 255, 0.7);
     letter-spacing: 1px;
 }
 
@@ -94,13 +94,13 @@ h1 {
 
     background-color: rgba(3, 15, 27, 0.85);
 
-    border: 2px solid #00c9c0;
+    border: 2px solid #00d9c0;
     border-radius: 4px;
 
     box-shadow:
-        0 0 10px #00c9c0,
-        0 0 25px rgba(0, 201, 192, 0.25),
-        inset 0 0 25px rgba(0, 201, 192, 0.10);
+        0 0 10px #00d9c0,
+        0 0 25px rgba(0, 217, 192, 0.25),
+        inset 0 0 25px rgba(0, 217, 192, 0.10);
 
     touch-action: none;
 }
@@ -146,8 +146,8 @@ h1 {
     color: #ffffff;
 
     text-shadow:
-        0 0 10px #00e6c3,
-        0 0 25px #00e6c3;
+        0 0 10px #65e6b8,
+        0 0 25px #00d9c0;
 
     pointer-events: none;
     z-index: 10;
@@ -162,7 +162,7 @@ footer {
 
 footer p {
     font-size: clamp(7px, 1.5vw, 9px);
-    color: #55dfff;
-    text-shadow: 0 0 10px #55dfff;
+    color: #ffd166;
+    text-shadow: 0 0 10px rgba(255, 209, 102, 0.7);
     line-height: 2;
 }
