@@ -1,6 +1,5 @@
 
 const gameContainer = document.querySelector(".game-container");
-
 const themeButton = document.querySelector("#themeButton");
 
 const languageButton = document.querySelector("#languageButton");
@@ -41,7 +40,10 @@ let currentTheme = "nature";
 let currentLanguage = "en";
 
 
-// Translations
+// ==========================================
+// TRANSLATIONS
+// ==========================================
+
 const translations = {
 
     en: {
@@ -147,7 +149,10 @@ const translations = {
 };
 
 
-// Update translated text
+// ==========================================
+// LANGUAGE SYSTEM
+// ==========================================
+
 function updateLanguage() {
 
     const language = translations[currentLanguage];
@@ -173,7 +178,6 @@ function updateLanguage() {
 
     currentFlag.textContent = currentLanguage.toUpperCase();
 
-    // Translate settings
     settingsTitle.textContent = language.settings.title;
     soundLabel.textContent = language.settings.sound;
     soundVolumeLabel.textContent = language.settings.volume;
@@ -198,7 +202,6 @@ function updateLanguage() {
 }
 
 
-// Update theme button text
 function updateThemeButton() {
 
     themeButton.textContent =
@@ -207,13 +210,15 @@ function updateThemeButton() {
 }
 
 
-// Theme switcher
+// ==========================================
+// THEME SYSTEM
+// ==========================================
+
 const themes = ["nature", "purple", "yellow"];
 
 themeButton.addEventListener("click", function() {
 
     const currentIndex = themes.indexOf(currentTheme);
-
     const nextIndex = (currentIndex + 1) % themes.length;
 
     currentTheme = themes[nextIndex];
@@ -236,7 +241,10 @@ themeButton.addEventListener("click", function() {
 });
 
 
-// Language menu
+// ==========================================
+// LANGUAGE MENU
+// ==========================================
+
 languageButton.addEventListener("click", function(event) {
 
     event.stopPropagation();
@@ -251,7 +259,6 @@ languageButton.addEventListener("click", function(event) {
 });
 
 
-// Choose language
 document.querySelectorAll(".language-option").forEach(function(option) {
 
     option.addEventListener("click", function() {
@@ -269,11 +276,13 @@ document.querySelectorAll(".language-option").forEach(function(option) {
 });
 
 
-// Settings panel
+// ==========================================
+// SETTINGS PANEL
+// ==========================================
+
 function openSettings() {
 
     settingsPanel.classList.add("show");
-
     settingsPanel.setAttribute("aria-hidden", "false");
 
     settingsButton.setAttribute("aria-expanded", "true");
@@ -286,7 +295,6 @@ function openSettings() {
 function closeSettings() {
 
     settingsPanel.classList.remove("show");
-
     settingsPanel.setAttribute("aria-hidden", "true");
 
     settingsButton.setAttribute("aria-expanded", "false");
@@ -310,13 +318,10 @@ settingsButton.addEventListener("click", function(event) {
 
 
 settingsClose.addEventListener("click", function() {
-
     closeSettings();
-
 });
 
 
-// Close menus when clicking outside
 document.addEventListener("click", function(event) {
 
     if (!event.target.closest(".language-selector")) {
@@ -339,7 +344,6 @@ document.addEventListener("click", function(event) {
 });
 
 
-// Close settings with Escape
 document.addEventListener("keydown", function(event) {
 
     if (event.key === "Escape") {
@@ -361,21 +365,21 @@ document.addEventListener("keydown", function(event) {
 
 let audioContext = null;
 
+let musicGainNode = null;
 let musicTimer = null;
 
 let musicStep = 0;
-
 let musicStarted = false;
 
-let soundEnabled = true;
-let musicEnabled = true;
+let soundEnabled = soundToggle.checked;
+let musicEnabled = musicToggle.checked;
 
 let soundLevel = Number(soundVolume.value) / 100;
 let musicLevel = Number(musicVolume.value) / 100;
 
 
-// Initialize audio after user interaction
-function initializeAudio() {
+// Initialize audio after a user interaction
+async function initializeAudio() {
 
     if (!audioContext) {
 
@@ -386,21 +390,37 @@ function initializeAudio() {
 
         audioContext = new AudioContextClass();
 
+        musicGainNode = audioContext.createGain();
+
+        musicGainNode.gain.value = musicLevel;
+
+        musicGainNode.connect(audioContext.destination);
+
     }
 
     if (audioContext.state === "suspended") {
-        audioContext.resume();
+
+        await audioContext.resume();
+
     }
 
     if (musicEnabled && !musicStarted) {
+
         startMusic();
+
     }
 
 }
 
 
-// Play a synthesized note
-function playNote(frequency, duration, volume, waveform = "square") {
+// General note generator
+function playNote(
+    frequency,
+    duration,
+    volume,
+    waveform = "square",
+    destination = null
+) {
 
     if (!audioContext || audioContext.state !== "running") return;
 
@@ -408,6 +428,7 @@ function playNote(frequency, duration, volume, waveform = "square") {
     const gain = audioContext.createGain();
 
     oscillator.type = waveform;
+
     oscillator.frequency.setValueAtTime(
         frequency,
         audioContext.currentTime
@@ -429,7 +450,8 @@ function playNote(frequency, duration, volume, waveform = "square") {
     );
 
     oscillator.connect(gain);
-    gain.connect(audioContext.destination);
+
+    gain.connect(destination || audioContext.destination);
 
     oscillator.start();
 
@@ -438,7 +460,10 @@ function playNote(frequency, duration, volume, waveform = "square") {
 }
 
 
-// Sound effects
+// ==========================================
+// SOUND EFFECTS
+// ==========================================
+
 function playSoundEffect(type) {
 
     if (!soundEnabled || soundLevel <= 0 || !audioContext) return;
@@ -489,7 +514,11 @@ function playSoundEffect(type) {
 }
 
 
-// Original arcade background music
+// ==========================================
+// ARCADE MUSIC
+// ==========================================
+
+// Main melody
 const melody = [
     523.25, 659.25, 783.99, 659.25,
     587.33, 698.46, 880.00, 698.46,
@@ -497,26 +526,71 @@ const melody = [
     783.99, 659.25, 587.33, 523.25
 ];
 
+
+// Deeper bassline
 const bass = [
-    130.81, 130.81, 164.81, 164.81,
-    146.83, 146.83, 174.61, 174.61,
-    130.81, 130.81, 164.81, 164.81,
-    196.00, 196.00, 164.81, 130.81
+    65.41, 65.41, 65.41, 65.41,
+    73.42, 73.42, 73.42, 73.42,
+    65.41, 65.41, 82.41, 82.41,
+    98.00, 98.00, 82.41, 65.41
+];
+
+
+// Additional bass rhythm
+const bassRhythm = [
+    1, 0, 0.7, 0,
+    1, 0, 0.7, 0,
+    1, 0, 0.7, 0,
+    1, 0, 0.7, 0
 ];
 
 
 function musicTick() {
 
-    if (!audioContext || !musicEnabled || musicLevel <= 0) return;
+    if (
+        !audioContext ||
+        audioContext.state !== "running" ||
+        !musicEnabled ||
+        musicLevel <= 0
+    ) {
+        return;
+    }
 
     const note = melody[musicStep];
     const bassNote = bass[musicStep];
 
-    const volume = musicLevel * 0.045;
+    // Main melody
+    playNote(
+        note,
+        0.20,
+        0.17,
+        "square",
+        musicGainNode
+    );
 
-    playNote(note, 0.20, volume, "square");
+    // Deep bass
+    playNote(
+        bassNote,
+        0.23,
+        0.34,
+        "triangle",
+        musicGainNode
+    );
 
-    playNote(bassNote, 0.23, volume * 0.65, "triangle");
+    // Extra low bass pulse on selected beats
+    const pulse = bassRhythm[musicStep];
+
+    if (pulse > 0) {
+
+        playNote(
+            bassNote / 2,
+            0.16,
+            0.28 * pulse,
+            "sine",
+            musicGainNode
+        );
+
+    }
 
     musicStep = (musicStep + 1) % melody.length;
 
@@ -525,7 +599,16 @@ function musicTick() {
 
 function startMusic() {
 
-    if (!audioContext || !musicEnabled || musicStarted) return;
+    if (
+        !audioContext ||
+        !musicEnabled ||
+        musicStarted ||
+        musicLevel <= 0
+    ) {
+        return;
+    }
+
+    if (audioContext.state !== "running") return;
 
     musicStarted = true;
 
@@ -551,19 +634,25 @@ function stopMusic() {
 }
 
 
-// Sound effects toggle
+// ==========================================
+// AUDIO SETTINGS
+// ==========================================
+
+// Sound effects ON/OFF
 soundToggle.addEventListener("change", function() {
 
     soundEnabled = soundToggle.checked;
 
     if (soundEnabled) {
+
         playSoundEffect("click");
+
     }
 
 });
 
 
-// Sound volume slider
+// Sound effects volume
 soundVolume.addEventListener("input", function() {
 
     soundLevel = Number(soundVolume.value) / 100;
@@ -571,18 +660,14 @@ soundVolume.addEventListener("input", function() {
 });
 
 
-// Music toggle
-musicToggle.addEventListener("change", function() {
+// Background music ON/OFF
+musicToggle.addEventListener("change", async function() {
 
     musicEnabled = musicToggle.checked;
 
     if (musicEnabled) {
 
-        initializeAudio();
-
-        if (audioContext && !musicStarted) {
-            startMusic();
-        }
+        await initializeAudio();
 
     } else {
 
@@ -593,21 +678,38 @@ musicToggle.addEventListener("change", function() {
 });
 
 
-// Music volume slider
-musicVolume.addEventListener("input", function() {
+// Background music volume
+musicVolume.addEventListener("input", async function() {
 
     musicLevel = Number(musicVolume.value) / 100;
 
+    if (musicGainNode && audioContext) {
+
+        musicGainNode.gain.setTargetAtTime(
+            musicLevel,
+            audioContext.currentTime,
+            0.025
+        );
+
+    }
+
     if (musicLevel === 0) {
+
         stopMusic();
-    } else if (musicEnabled && audioContext && !musicStarted) {
-        startMusic();
+
+    } else if (musicEnabled && !musicStarted) {
+
+        await initializeAudio();
+
     }
 
 });
 
 
-// Vibration
+// ==========================================
+// VIBRATION
+// ==========================================
+
 function vibrate(pattern) {
 
     if (!vibrationToggle.checked) return;
@@ -621,8 +723,16 @@ function vibrate(pattern) {
 }
 
 
-// Start audio on the first user interaction
+// Start audio after the first user interaction
 document.addEventListener("pointerdown", function() {
+
+    initializeAudio();
+
+}, { once: true });
+
+
+// Also initialize audio on touch devices
+document.addEventListener("touchstart", function() {
 
     initializeAudio();
 
@@ -690,7 +800,6 @@ function addFinger(touch) {
 
     moveFinger(touch);
 
-    // Finger sound and vibration
     playSoundEffect("finger");
 
     vibrate(35);
@@ -818,7 +927,6 @@ function chooseFinger() {
 
     winnerCircle.classList.add("selected");
 
-    // Winner sound and vibration
     playSoundEffect("winner");
 
     vibrate([100, 60, 100, 60, 180]);
@@ -826,7 +934,10 @@ function chooseFinger() {
 }
 
 
-// Touch events
+// ==========================================
+// TOUCH EVENTS
+// ==========================================
+
 gameContainer.addEventListener("touchstart", function(event) {
 
     event.preventDefault();
@@ -873,5 +984,8 @@ gameContainer.addEventListener("touchcancel", function(event) {
 });
 
 
-// Initialize website
+// ==========================================
+// INITIALIZE WEBSITE
+// ==========================================
+
 updateLanguage();
