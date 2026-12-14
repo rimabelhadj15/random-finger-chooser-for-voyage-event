@@ -10,8 +10,27 @@ const currentFlag = document.querySelector("#currentFlag");
 const subtitle = document.querySelector("#subtitle");
 const footerText = document.querySelector("#footerText");
 const author = document.querySelector("#author");
-
 const githubButton = document.querySelector(".github-button");
+
+// Settings elements
+const settingsButton = document.querySelector("#settingsButton");
+const settingsPanel = document.querySelector("#settingsPanel");
+const settingsClose = document.querySelector("#settingsClose");
+
+const soundToggle = document.querySelector("#soundToggle");
+const soundVolume = document.querySelector("#soundVolume");
+
+const musicToggle = document.querySelector("#musicToggle");
+const musicVolume = document.querySelector("#musicVolume");
+
+const vibrationToggle = document.querySelector("#vibrationToggle");
+
+const settingsTitle = document.querySelector("#settingsTitle");
+const soundLabel = document.querySelector("#soundLabel");
+const soundVolumeLabel = document.querySelector("#soundVolumeLabel");
+const musicLabel = document.querySelector("#musicLabel");
+const musicVolumeLabel = document.querySelector("#musicVolumeLabel");
+const vibrationLabel = document.querySelector("#vibrationLabel");
 
 const activeFingers = new Map();
 
@@ -22,7 +41,7 @@ let currentTheme = "nature";
 let currentLanguage = "en";
 
 
-// Website translations
+// Translations
 const translations = {
 
     en: {
@@ -35,6 +54,16 @@ const translations = {
             nature: "NATURE MODE",
             purple: "PURPLE MODE",
             yellow: "YELLOW MODE"
+        },
+
+        settings: {
+            title: "SETTINGS",
+            sound: "SOUND EFFECTS",
+            music: "BACKGROUND MUSIC",
+            vibration: "VIBRATION",
+            volume: "VOLUME",
+            open: "Open settings",
+            close: "Close settings"
         },
 
         githubLabel: "Visit my GitHub profile"
@@ -52,6 +81,16 @@ const translations = {
             yellow: "MODE JAUNE"
         },
 
+        settings: {
+            title: "PARAMÈTRES",
+            sound: "EFFETS SONORES",
+            music: "MUSIQUE DE FOND",
+            vibration: "VIBRATION",
+            volume: "VOLUME",
+            open: "Ouvrir les paramètres",
+            close: "Fermer les paramètres"
+        },
+
         githubLabel: "Visiter mon profil GitHub"
     },
 
@@ -65,6 +104,16 @@ const translations = {
             nature: "الوضع الطبيعي",
             purple: "الوضع البنفسجي",
             yellow: "الوضع الأصفر"
+        },
+
+        settings: {
+            title: "الإعدادات",
+            sound: "المؤثرات الصوتية",
+            music: "الموسيقى الخلفية",
+            vibration: "الاهتزاز",
+            volume: "مستوى الصوت",
+            open: "فتح الإعدادات",
+            close: "إغلاق الإعدادات"
         },
 
         githubLabel: "زيارة حسابي على GitHub"
@@ -82,13 +131,23 @@ const translations = {
             yellow: "GELBER MODUS"
         },
 
+        settings: {
+            title: "EINSTELLUNGEN",
+            sound: "SOUND-EFFEKTE",
+            music: "HINTERGRUNDMUSIK",
+            vibration: "VIBRATION",
+            volume: "LAUTSTÄRKE",
+            open: "Einstellungen öffnen",
+            close: "Einstellungen schließen"
+        },
+
         githubLabel: "Mein GitHub-Profil besuchen"
     }
 
 };
 
 
-// Update all translated text
+// Update translated text
 function updateLanguage() {
 
     const language = translations[currentLanguage];
@@ -114,12 +173,32 @@ function updateLanguage() {
 
     currentFlag.textContent = currentLanguage.toUpperCase();
 
+    // Translate settings
+    settingsTitle.textContent = language.settings.title;
+    soundLabel.textContent = language.settings.sound;
+    soundVolumeLabel.textContent = language.settings.volume;
+    musicLabel.textContent = language.settings.music;
+    musicVolumeLabel.textContent = language.settings.volume;
+    vibrationLabel.textContent = language.settings.vibration;
+
+    settingsButton.setAttribute(
+        "aria-label",
+        settingsPanel.classList.contains("show")
+            ? language.settings.close
+            : language.settings.open
+    );
+
+    settingsClose.setAttribute(
+        "aria-label",
+        language.settings.close
+    );
+
     updateThemeButton();
 
 }
 
 
-// Show the current theme
+// Update theme button text
 function updateThemeButton() {
 
     themeButton.textContent =
@@ -157,7 +236,7 @@ themeButton.addEventListener("click", function() {
 });
 
 
-// Open and close language menu
+// Language menu
 languageButton.addEventListener("click", function(event) {
 
     event.stopPropagation();
@@ -172,7 +251,7 @@ languageButton.addEventListener("click", function(event) {
 });
 
 
-// Select a language
+// Choose language
 document.querySelectorAll(".language-option").forEach(function(option) {
 
     option.addEventListener("click", function() {
@@ -190,7 +269,54 @@ document.querySelectorAll(".language-option").forEach(function(option) {
 });
 
 
-// Close language menu when clicking elsewhere
+// Settings panel
+function openSettings() {
+
+    settingsPanel.classList.add("show");
+
+    settingsPanel.setAttribute("aria-hidden", "false");
+
+    settingsButton.setAttribute("aria-expanded", "true");
+
+    updateLanguage();
+
+}
+
+
+function closeSettings() {
+
+    settingsPanel.classList.remove("show");
+
+    settingsPanel.setAttribute("aria-hidden", "true");
+
+    settingsButton.setAttribute("aria-expanded", "false");
+
+    updateLanguage();
+
+}
+
+
+settingsButton.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    if (settingsPanel.classList.contains("show")) {
+        closeSettings();
+    } else {
+        openSettings();
+    }
+
+});
+
+
+settingsClose.addEventListener("click", function() {
+
+    closeSettings();
+
+});
+
+
+// Close menus when clicking outside
 document.addEventListener("click", function(event) {
 
     if (!event.target.closest(".language-selector")) {
@@ -201,7 +327,327 @@ document.addEventListener("click", function(event) {
 
     }
 
+    if (
+        !event.target.closest("#settingsPanel") &&
+        !event.target.closest("#settingsButton")
+    ) {
+
+        closeSettings();
+
+    }
+
 });
+
+
+// Close settings with Escape
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeSettings();
+
+        languageMenu.classList.remove("show");
+
+        languageButton.setAttribute("aria-expanded", "false");
+
+    }
+
+});
+
+
+// ==========================================
+// AUDIO SYSTEM
+// ==========================================
+
+let audioContext = null;
+
+let musicTimer = null;
+
+let musicStep = 0;
+
+let musicStarted = false;
+
+let soundEnabled = true;
+let musicEnabled = true;
+
+let soundLevel = Number(soundVolume.value) / 100;
+let musicLevel = Number(musicVolume.value) / 100;
+
+
+// Initialize audio after user interaction
+function initializeAudio() {
+
+    if (!audioContext) {
+
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        audioContext = new AudioContextClass();
+
+    }
+
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    if (musicEnabled && !musicStarted) {
+        startMusic();
+    }
+
+}
+
+
+// Play a synthesized note
+function playNote(frequency, duration, volume, waveform = "square") {
+
+    if (!audioContext || audioContext.state !== "running") return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = waveform;
+    oscillator.frequency.setValueAtTime(
+        frequency,
+        audioContext.currentTime
+    );
+
+    gain.gain.setValueAtTime(
+        0.0001,
+        audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        Math.max(0.0002, volume),
+        audioContext.currentTime + 0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+
+    oscillator.stop(audioContext.currentTime + duration + 0.03);
+
+}
+
+
+// Sound effects
+function playSoundEffect(type) {
+
+    if (!soundEnabled || soundLevel <= 0 || !audioContext) return;
+
+    if (audioContext.state !== "running") return;
+
+    const volume = soundLevel * 0.18;
+
+    switch (type) {
+
+        case "click":
+
+            playNote(650, 0.07, volume * 0.45, "square");
+
+            break;
+
+
+        case "finger":
+
+            playNote(440, 0.10, volume * 0.65, "sine");
+
+            break;
+
+
+        case "countdown":
+
+            playNote(660, 0.16, volume, "square");
+
+            break;
+
+
+        case "winner":
+
+            playNote(523.25, 0.18, volume, "square");
+
+            setTimeout(function() {
+                playNote(659.25, 0.18, volume, "square");
+            }, 130);
+
+            setTimeout(function() {
+                playNote(783.99, 0.35, volume, "square");
+            }, 260);
+
+            break;
+
+    }
+
+}
+
+
+// Original arcade background music
+const melody = [
+    523.25, 659.25, 783.99, 659.25,
+    587.33, 698.46, 880.00, 698.46,
+    523.25, 659.25, 783.99, 1046.50,
+    783.99, 659.25, 587.33, 523.25
+];
+
+const bass = [
+    130.81, 130.81, 164.81, 164.81,
+    146.83, 146.83, 174.61, 174.61,
+    130.81, 130.81, 164.81, 164.81,
+    196.00, 196.00, 164.81, 130.81
+];
+
+
+function musicTick() {
+
+    if (!audioContext || !musicEnabled || musicLevel <= 0) return;
+
+    const note = melody[musicStep];
+    const bassNote = bass[musicStep];
+
+    const volume = musicLevel * 0.045;
+
+    playNote(note, 0.20, volume, "square");
+
+    playNote(bassNote, 0.23, volume * 0.65, "triangle");
+
+    musicStep = (musicStep + 1) % melody.length;
+
+}
+
+
+function startMusic() {
+
+    if (!audioContext || !musicEnabled || musicStarted) return;
+
+    musicStarted = true;
+
+    musicTick();
+
+    musicTimer = setInterval(musicTick, 250);
+
+}
+
+
+function stopMusic() {
+
+    if (musicTimer !== null) {
+
+        clearInterval(musicTimer);
+
+        musicTimer = null;
+
+    }
+
+    musicStarted = false;
+
+}
+
+
+// Sound effects toggle
+soundToggle.addEventListener("change", function() {
+
+    soundEnabled = soundToggle.checked;
+
+    if (soundEnabled) {
+        playSoundEffect("click");
+    }
+
+});
+
+
+// Sound volume slider
+soundVolume.addEventListener("input", function() {
+
+    soundLevel = Number(soundVolume.value) / 100;
+
+});
+
+
+// Music toggle
+musicToggle.addEventListener("change", function() {
+
+    musicEnabled = musicToggle.checked;
+
+    if (musicEnabled) {
+
+        initializeAudio();
+
+        if (audioContext && !musicStarted) {
+            startMusic();
+        }
+
+    } else {
+
+        stopMusic();
+
+    }
+
+});
+
+
+// Music volume slider
+musicVolume.addEventListener("input", function() {
+
+    musicLevel = Number(musicVolume.value) / 100;
+
+    if (musicLevel === 0) {
+        stopMusic();
+    } else if (musicEnabled && audioContext && !musicStarted) {
+        startMusic();
+    }
+
+});
+
+
+// Vibration
+function vibrate(pattern) {
+
+    if (!vibrationToggle.checked) return;
+
+    if ("vibrate" in navigator) {
+
+        navigator.vibrate(pattern);
+
+    }
+
+}
+
+
+// Start audio on the first user interaction
+document.addEventListener("pointerdown", function() {
+
+    initializeAudio();
+
+}, { once: true });
+
+
+// Button click sounds
+const clickableButtons = document.querySelectorAll(
+    "button, .github-button"
+);
+
+clickableButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        playSoundEffect("click");
+
+    });
+
+});
+
+
+// ==========================================
+// FINGER SELECTION GAME
+// ==========================================
 
 
 // Create countdown display
@@ -216,8 +662,11 @@ gameContainer.appendChild(countdownDisplay);
 function addFinger(touch) {
 
     if (hasSelected) {
+
         activeFingers.set(touch.identifier, null);
+
         return;
+
     }
 
     const circle = document.createElement("div");
@@ -240,6 +689,11 @@ function addFinger(touch) {
     activeFingers.set(touch.identifier, circle);
 
     moveFinger(touch);
+
+    // Finger sound and vibration
+    playSoundEffect("finger");
+
+    vibrate(35);
 
 }
 
@@ -307,6 +761,8 @@ function startCountdown() {
 
     countdownDisplay.textContent = count;
 
+    playSoundEffect("countdown");
+
     countdownTimer = setInterval(function() {
 
         count--;
@@ -314,6 +770,8 @@ function startCountdown() {
         if (count > 0) {
 
             countdownDisplay.textContent = count;
+
+            playSoundEffect("countdown");
 
         }
 
@@ -360,6 +818,11 @@ function chooseFinger() {
 
     winnerCircle.classList.add("selected");
 
+    // Winner sound and vibration
+    playSoundEffect("winner");
+
+    vibrate([100, 60, 100, 60, 180]);
+
 }
 
 
@@ -367,6 +830,8 @@ function chooseFinger() {
 gameContainer.addEventListener("touchstart", function(event) {
 
     event.preventDefault();
+
+    initializeAudio();
 
     for (const touch of event.changedTouches) {
         addFinger(touch);
@@ -408,5 +873,5 @@ gameContainer.addEventListener("touchcancel", function(event) {
 });
 
 
-// Initialize the website
+// Initialize website
 updateLanguage();

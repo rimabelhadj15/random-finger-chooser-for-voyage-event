@@ -55,11 +55,120 @@
 
         </div>
 
-        <button class="theme-button" id="themeButton">
-            NATURE MODE
-        </button>
+        <div class="right-controls">
+
+            <button class="theme-button" id="themeButton">
+                NATURE MODE
+            </button>
+
+            <button
+                class="settings-button"
+                id="settingsButton"
+                aria-label="Open settings"
+                aria-expanded="false"
+                aria-controls="settingsPanel"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        fill="currentColor"
+                        d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.95l-.36-2.54A.5.5 0 0 0 13.87 2h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.23-1.14.55-1.63.95l-2.39-.96a.5.5 0 0 0-.61.22L2.63 8.49a.5.5 0 0 0 .12.64l2.03 1.58a6.2 6.2 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.49.4 1.04.72 1.63.95l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.23 1.14-.55 1.63-.95l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"
+                    />
+                </svg>
+            </button>
+
+        </div>
 
     </nav>
+
+    <section
+        class="settings-panel"
+        id="settingsPanel"
+        aria-label="Settings"
+        aria-hidden="true"
+    >
+
+        <div class="settings-header">
+            <h2 id="settingsTitle">SETTINGS</h2>
+
+            <button
+                class="settings-close"
+                id="settingsClose"
+                aria-label="Close settings"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="setting-item">
+
+            <div class="setting-label">
+                <span id="soundLabel">SOUND EFFECTS</span>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="volume-control">
+                <label for="soundVolume" id="soundVolumeLabel">
+                    VOLUME
+                </label>
+
+                <input
+                    type="range"
+                    id="soundVolume"
+                    min="0"
+                    max="100"
+                    value="60"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div class="setting-label">
+                <span id="musicLabel">BACKGROUND MUSIC</span>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" id="musicToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="volume-control">
+                <label for="musicVolume" id="musicVolumeLabel">
+                    VOLUME
+                </label>
+
+                <input
+                    type="range"
+                    id="musicVolume"
+                    min="0"
+                    max="100"
+                    value="30"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div class="setting-label">
+                <span id="vibrationLabel">VIBRATION</span>
+
+                <label class="toggle-switch">
+                    <input type="checkbox" id="vibrationToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+        </div>
+
+    </section>
 
     <header>
 

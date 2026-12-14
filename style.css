@@ -304,6 +304,13 @@ body.arabic-language {
     color: var(--button-color);
 }
 
+/* Right navigation controls */
+.right-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
 /* Theme button */
 .theme-button {
     padding: 10px 12px;
@@ -331,6 +338,336 @@ body.arabic-language {
     box-shadow:
         0 0 15px var(--main-glow),
         0 0 25px var(--main-glow);
+}
+
+/* Settings gear button */
+.settings-button {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--button-background);
+    color: var(--button-color);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.3s;
+}
+
+.settings-button svg {
+    width: 21px;
+    height: 21px;
+}
+
+.settings-button:hover {
+    transform: rotate(35deg);
+    box-shadow: 0 0 18px var(--main-glow);
+}
+
+.settings-button:active {
+    transform: scale(0.92);
+}
+
+/* Settings panel */
+.settings-panel {
+    position: absolute;
+    top: 62px;
+    right: 14px;
+
+    width: min(340px, calc(100vw - 28px));
+    max-height: calc(100dvh - 85px);
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    overflow-y: auto;
+
+    background: var(--menu-background);
+    color: #ffffff;
+
+    border: 1px solid var(--main-glow);
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 12px var(--main-glow),
+        0 0 30px color-mix(in srgb, var(--main-glow) 25%, transparent),
+        inset 0 0 15px color-mix(in srgb, var(--main-glow) 8%, transparent);
+
+    z-index: 40;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px) scale(0.97);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.settings-panel.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+/* Settings heading */
+.settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid color-mix(
+        in srgb,
+        var(--main-glow) 45%,
+        transparent
+    );
+}
+
+.settings-header h2 {
+    margin: 0;
+
+    color: var(--button-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+
+    text-shadow: 0 0 10px var(--main-glow);
+}
+
+/* Close button */
+.settings-close {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--button-color);
+
+    border: 1px solid var(--main-glow);
+    border-radius: 4px;
+
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.settings-close:hover {
+    background: var(--button-background);
+    transform: scale(1.08);
+}
+
+/* Individual settings */
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    color: var(--button-color);
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+
+    line-height: 1.8;
+}
+
+/* ON/OFF toggle */
+.toggle-switch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 42px;
+    height: 23px;
+
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    inset: 0;
+
+    background: #39434a;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.toggle-slider::before {
+    content: "";
+
+    position: absolute;
+
+    width: 15px;
+    height: 15px;
+
+    left: 3px;
+    top: 3px;
+
+    background: #ffffff;
+    border-radius: 50%;
+
+    transition: transform 0.25s ease;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: var(--main-glow);
+
+    box-shadow: 0 0 10px var(--main-glow);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(19px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* Volume controls */
+.volume-control {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.volume-control label {
+    color: var(--subtitle-color);
+
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+
+    letter-spacing: 1px;
+}
+
+/* Volume slider */
+.volume-control input[type="range"] {
+    width: 100%;
+    height: 5px;
+
+    margin: 5px 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: color-mix(
+        in srgb,
+        var(--main-glow) 25%,
+        #202b34
+    );
+
+    border-radius: 10px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+/* Chrome, Edge, Safari slider thumb */
+.volume-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 15px;
+    height: 15px;
+
+    background: var(--main-glow);
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    cursor: pointer;
+}
+
+/* Firefox slider thumb */
+.volume-control input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    background: var(--main-glow);
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px var(--main-glow);
+
+    cursor: pointer;
+}
+
+.volume-control input[type="range"]:focus-visible {
+    outline: 2px solid var(--main-glow);
+    outline-offset: 5px;
+}
+
+/* Arabic settings typography */
+.arabic-language .settings-header h2,
+.arabic-language .setting-label,
+.arabic-language .volume-control label {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.arabic-language .settings-header h2 {
+    font-size: 17px;
+}
+
+.arabic-language .setting-label {
+    font-size: 13px;
+}
+
+.arabic-language .volume-control label {
+    font-size: 12px;
 }
 
 /* Header */
@@ -505,9 +842,41 @@ footer p {
         font-size: 8px;
     }
 
+    .right-controls {
+        gap: 6px;
+    }
+
     .theme-button {
         font-size: 6px;
         padding: 8px;
+    }
+
+    .settings-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .settings-button svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .settings-panel {
+        top: 55px;
+        right: 10px;
+
+        width: min(320px, calc(100vw - 20px));
+
+        padding: 17px;
+        gap: 17px;
+    }
+
+    .settings-header h2 {
+        font-size: 10px;
+    }
+
+    .setting-label {
+        font-size: 7px;
     }
 
     header {
@@ -528,5 +897,17 @@ footer p {
 
     .arabic-language footer p {
         font-size: 13px;
+    }
+
+    .arabic-language .settings-header h2 {
+        font-size: 16px;
+    }
+
+    .arabic-language .setting-label {
+        font-size: 12px;
+    }
+
+    .arabic-language .volume-control label {
+        font-size: 11px;
     }
 }
