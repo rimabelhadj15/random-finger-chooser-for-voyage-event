@@ -1,39 +1,87 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #000000;
+    margin: 0;
+    min-height: 100vh;
+
+    background-color: #080b1a;
+    background-image:
+        linear-gradient(rgba(35, 50, 100, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 50, 100, 0.12) 1px, transparent 1px),
+        radial-gradient(ellipse at center, #172044 0%, #080b1a 75%);
+
+    background-size: 25px 25px, 25px 25px, 100% 100%;
+
     color: #ffffff;
-    font-family: Arial, sans-serif;
+    font-family: 'Press Start 2P', monospace;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-top: 45px;
 }
 
 h1 {
-    text-align: center;
-    font-size: 32px;
-    margin-top: 50px;
+    font-size: clamp(22px, 5vw, 42px);
+    line-height: 1.6;
+
+    color: #ffffff;
+
+    text-shadow:
+        4px 4px 0 #8b35ff,
+        0 0 15px #8b35ff,
+        0 0 30px #8b35ff;
+
+    margin-bottom: 25px;
 }
 
-p {
-    text-align: center;
-    color: #888888;
-    font-size: 16px;
+.subtitle {
+    font-size: 9px;
+    line-height: 2;
+    color: #00f5ff;
+
+    text-shadow: 0 0 10px #00f5ff;
 }
 
 .game-container {
     position: relative;
-    width: 80%;
+
+    width: min(85%, 1000px);
     min-height: 400px;
-    margin: 40px auto;
-    background-color: #121212;
-    border: 1px solid #292929;
-    border-radius: 20px;
+
+    margin: 45px auto;
+
+    background-color: rgba(5, 9, 25, 0.85);
+
+    border: 2px solid #7040ff;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 10px #7040ff,
+        0 0 25px rgba(112, 64, 255, 0.35),
+        inset 0 0 25px rgba(112, 64, 255, 0.12);
+
     touch-action: none;
 }
 
 .finger-circle {
     position: absolute;
+
     width: 70px;
     height: 70px;
+
     border: 2px solid;
     border-radius: 50%;
+
     transform: translate(-50%, -50%);
 
     transition:
@@ -54,13 +102,167 @@ p {
 
 .countdown {
     position: absolute;
+
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     font-size: 70px;
     font-weight: bold;
-    color: white;
-    text-shadow: 0 0 15px white;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 25px #00f5ff;
+
     pointer-events: none;
     z-index: 10;
+}
+
+footer {
+    margin: 5px 0 30px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 9px;
+    color: #ff43d1;
+    text-shadow: 0 0 10px #ff43d1;
+    line-height: 2;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background-color: #080b1a;
+    background-image:
+        linear-gradient(rgba(35, 50, 100, 0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 50, 100, 0.12) 1px, transparent 1px),
+        radial-gradient(ellipse at center, #172044 0%, #080b1a 75%);
+
+    background-size: 25px 25px, 25px 25px, 100% 100%;
+
+    color: #ffffff;
+    font-family: 'Press Start 2P', monospace;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-top: 45px;
+}
+
+h1 {
+    font-size: clamp(22px, 5vw, 42px);
+    line-height: 1.6;
+
+    color: #ffffff;
+
+    text-shadow:
+        4px 4px 0 #8b35ff,
+        0 0 15px #8b35ff,
+        0 0 30px #8b35ff;
+
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 9px;
+    line-height: 2;
+    color: #00f5ff;
+
+    text-shadow: 0 0 10px #00f5ff;
+}
+
+.game-container {
+    position: relative;
+
+    width: min(85%, 1000px);
+    min-height: 400px;
+
+    margin: 45px auto;
+
+    background-color: rgba(5, 9, 25, 0.85);
+
+    border: 2px solid #7040ff;
+    border-radius: 4px;
+
+    box-shadow:
+        0 0 10px #7040ff,
+        0 0 25px rgba(112, 64, 255, 0.35),
+        inset 0 0 25px rgba(112, 64, 255, 0.12);
+
+    touch-action: none;
+}
+
+.finger-circle {
+    position: absolute;
+
+    width: 70px;
+    height: 70px;
+
+    border: 2px solid;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+        width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        height 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.8s ease;
+}
+
+.finger-circle.selected {
+    width: 220px;
+    height: 220px;
+
+    box-shadow:
+        0 0 25px currentColor,
+        0 0 60px currentColor,
+        0 0 100px currentColor;
+}
+
+.countdown {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 70px;
+    font-weight: bold;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #00f5ff,
+        0 0 25px #00f5ff;
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+footer {
+    margin: 5px 0 30px;
+    text-align: center;
+}
+
+footer p {
+    font-size: 9px;
+    color: #ff43d1;
+    text-shadow: 0 0 10px #ff43d1;
+    line-height: 2;
 }

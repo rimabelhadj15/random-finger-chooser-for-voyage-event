@@ -19,7 +19,6 @@ function addFinger(touch) {
     }
 
     const circle = document.createElement("div");
-
     circle.classList.add("finger-circle");
 
     const hue = Math.floor(Math.random() * 360);
@@ -35,7 +34,6 @@ function addFinger(touch) {
     activeFingers.set(touch.identifier, circle);
 
     moveFinger(touch);
-
 }
 
 
@@ -52,7 +50,6 @@ function moveFinger(touch) {
 
     circle.style.left = `${x}px`;
     circle.style.top = `${y}px`;
-
 }
 
 
@@ -73,7 +70,6 @@ function removeFinger(touch) {
     else if (!hasSelected) {
         startCountdown();
     }
-
 }
 
 
