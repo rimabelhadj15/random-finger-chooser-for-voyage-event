@@ -8,6 +8,10 @@ I made this project because I wanted to create a fun and interactive way to choo
 
 [Play Random Finger Chooser](https://rimabelhadj15.github.io/random-finger-chooser-for-voyage-event/)
 
+## Screenshot
+
+![Random Finger Chooser gameplay](game-preview.png)
+
 ## How to Play
 
 1. Open the game in your browser.
